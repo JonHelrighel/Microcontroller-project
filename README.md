@@ -11,4 +11,4 @@ Como funciona, por baixo dos panos:
 - O RPM lido passa por um filtro de média móvel (últimas 5 leituras) pra não ficar oscilando feito doido na tela.
 - E o duty cycle não pula direto pro valor pedido — ele sobe/desce 1% a cada 200ms, então tem uma rampa suave em vez de um salto brusco quando você muda o setpoint.
 
-Só tem o `main.c` mesmo, é um projeto pequeno e direto — a solução do Atmel Studio (`.atsln`/`.cproj`) já está configurada pra ATmega328P, é só abrir e compilar.
+Só tem o `main.c` mesmo, é um projeto pequeno e direto a solução do Atmel Studio (`.atsln`/`.cproj`) já está configurada pra ATmega328P, é só abrir e compilar.
