@@ -1,4 +1,4 @@
-# Microcontroller-project — Trabalho_PWM
+# Microcontroller-project (Trabalho_PWM)
 
 Trabalho da disciplina de Microcontroladores, feito em C no Atmel Studio pra um ATmega328P (o mesmo chip do Arduino Uno, só que direto no registrador, sem framework Arduino).
 
