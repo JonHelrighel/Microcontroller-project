@@ -1,6 +1,6 @@
-# Controle de velocidade de motor com ATmega328P
+# Microcontroller project
 
-Programa em C que controla a velocidade de um motor por PWM e mede a rotação com um sensor de pulso. Os comandos e as leituras passam pela porta serial. Foi feito na disciplina de Microcontroladores, sem usar as bibliotecas do Arduino.
+Projeto com o microcontrolador ATmega328P: um programa em C que controla a velocidade de um motor por PWM e mede a rotação com um sensor de pulso. Os comandos e as leituras passam pela porta serial. Foi feito na disciplina de Microcontroladores, sem usar as bibliotecas do Arduino.
 
 ## Ligações
 
