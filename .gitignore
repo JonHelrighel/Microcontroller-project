@@ -1,1 +1,5 @@
-Trabalho_PWM/Debug
+# Arquivos gerados pelo Atmel Studio
+.vs/
+Debug/
+Release/
+*.atsuo

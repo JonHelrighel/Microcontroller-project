@@ -1,14 +1,45 @@
-# Microcontroller-project (Trabalho_PWM)
+# Controle de velocidade de motor com ATmega328P
 
-Trabalho da disciplina de Microcontroladores, feito em C no Atmel Studio pra um ATmega328P (o mesmo chip do Arduino Uno, só que direto no registrador, sem framework Arduino).
+Programa em C que controla a velocidade de um motor por PWM e mede a rotação com um sensor de pulso. Os comandos e as leituras passam pela porta serial. Foi feito na disciplina de Microcontroladores, sem usar as bibliotecas do Arduino.
 
-A ideia é controlar a velocidade de um motor via PWM e, ao mesmo tempo, medir o RPM real dele com um sensor de pulso, tudo interagindo por UART (serial). Dá pra digitar um número de 0 a 100 (percentual do duty cycle) ou usar as letras de A a K como atalho pra passos de 10 em 10%.
+## Ligações
 
-Como funciona, por baixo dos panos:
+| Pino do ATmega328P | Pino no Arduino Uno | Função |
+|---|---|---|
+| PD6 (OC0A) | D6 | PWM para o driver do motor |
+| PD2 (INT0) | D2 | Sensor de pulso, com pull-up interno |
+| PD0 e PD1 | D0 e D1 | Serial, 9600 bps |
 
-- O PWM sai no pino PD6 (Fast PWM, Timer0), com duty cycle controlado por software.
-- Um sensor de pulso entra no PD2 e gera uma interrupção (INT0) a cada pulso — uso isso pra contar quantos pulsos chegam por segundo (via Timer1 configurado pra interromper a cada 1s) e calcular o RPM.
-- O RPM lido passa por um filtro de média móvel (últimas 5 leituras) pra não ficar oscilando feito doido na tela.
-- E o duty cycle não pula direto pro valor pedido — ele sobe/desce 1% a cada 200ms, então tem uma rampa suave em vez de um salto brusco quando você muda o setpoint.
+O clock é de 16 MHz.
 
-Só tem o `main.c` mesmo, é um projeto pequeno e direto a solução do Atmel Studio (`.atsln`/`.cproj`) já está configurada pra ATmega328P, é só abrir e compilar.
+## Comandos
+
+Abra um terminal serial em 9600 bps, 8 bits, sem paridade.
+
+| Entrada | Resultado |
+|---|---|
+| Número de 0 a 100 e Enter | Define o PWM em porcentagem |
+| Letra de A a K | Define o PWM de 10 em 10%: A é 0%, B é 10%, K é 100% |
+
+O programa responde com uma mensagem de erro se o valor passar de 100 ou se o caractere não for válido. A cada segundo ele envia a rotação e o PWM atual:
+
+```
+RPM: 1260
+PWM: 50%
+```
+
+## Como funciona
+
+O Timer 0 gera o PWM. O Timer 1 interrompe a cada segundo, guarda quantos pulsos chegaram e zera a contagem. A rotação é esse número vezes 60, dividido pelos pulsos por volta, e o valor enviado é a média das 5 últimas leituras.
+
+O PWM muda 1% a cada 200 ms, para o motor não dar trancos. De 0 a 100%, a rampa leva 20 segundos.
+
+O programa considera um pulso por volta. Se o seu sensor for diferente, mude `PPR` no começo do `main.c`.
+
+## Como gravar
+
+Abra o `Trabalho_PWM.atsln` no Atmel Studio 7 (hoje Microchip Studio), compile e grave. O código está em [`Trabalho_PWM/main.c`](Trabalho_PWM/main.c).
+
+## Autores
+
+João Emiliano Helrighel Freitas ([@JonHelrighel](https://github.com/JonHelrighel)) e [@Dawnieljs](https://github.com/Dawnieljs)
